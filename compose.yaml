@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: partner_portal
+      POSTGRES_USER: partner_portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment or .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - portal-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partner_portal -d partner_portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  portal-postgres:

@@ -1,0 +1,17 @@
+**/bin
+**/obj
+**/.local
+.local
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/.env
+**/.env.*
+.git
+.codex
+.agents
+logs
+TestResults

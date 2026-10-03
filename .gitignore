@@ -1,0 +1,26 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+TestResults/
+**/node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+.local/
+*.user
+*.suo
+logs/
+frontend/test-results/
+frontend/playwright-report/
+
+# Generated Python and LaTeX files
+**/__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
