@@ -1,0 +1,278 @@
+% Команда компиляции:
+% pdflatex report.tex
+\documentclass[oneside,a4paper,14pt]{extarticle}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=30mm,right=10mm]{geometry}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{1.25cm}
+
+\DeclareCaptionLabelFormat{gostfigure}{Рисунок #2}
+\DeclareCaptionLabelFormat{gosttable}{Таблица #2}
+\DeclareCaptionLabelSeparator{gost}{~---~}
+\captionsetup{labelsep=gost}
+\captionsetup[figure]{labelformat=gostfigure}
+
+\newcommand{\placeholderfigure}[2]{
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#1}{
+            \includegraphics[width=0.80\textwidth]{#1}
+        }{
+            \fbox{
+                \begin{minipage}[c][52mm][c]{0.80\textwidth}
+                    \centering
+                    Здесь будет изображение: \texttt{#1}
+                \end{minipage}
+            }
+        }
+        \caption{#2}
+    \end{figure}
+}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% ТИТУЛЬНЫЙ ЛИСТ
+% -----------------------------------------------------------------------------
+\newpage\thispagestyle{empty}
+
+\begin{center}
+{\fontsize{12}{14}\selectfont
+    МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    РОССИЙСКОЙ ФЕДЕРАЦИИ\\
+    ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ\\
+    ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    «ВЯТСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»\\
+    Институт математики и информационных систем\\
+    Факультет автоматики и вычислительной техники\\
+    Кафедра электронных вычислительных машин
+}
+\end{center}
+
+\vspace{12mm}
+
+{\fontsize{10}{12}\selectfont
+    \hspace{105mm} Дата сдачи на проверку:
+
+    \hspace{105mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+
+    \hspace{105mm} Проверено:
+
+    \hspace{105mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+}
+
+\vspace{10mm}
+
+\begin{center}
+    Отчёт по лабораторной работе № 1\\
+    по дисциплине\\
+    «Теория компиляторов и формальные грамматики»\\
+    «Построение порождающего конечного автомата»
+\end{center}
+
+\vspace{22mm}
+
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+Выполнил студент гр. ИВТб-3303 &
+\rule[-0.5mm]{50mm}{0.15mm}\,/Михалицын Е.В./ \\
+&
+\makebox[50mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Михалицын Е.В./}
+\\[5mm]
+Проверил доцент кафедры ЭВМ &
+\rule[-0.5mm]{50mm}{0.15mm}\,/Мельцов В.Ю./ \\
+&
+\makebox[50mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Мельцов В.Ю./}
+\\[5mm]
+Работа защищена &
+«\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+\end{tabular*}
+
+\vfill
+\begin{center}
+    Киров 2026
+\end{center}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% 1 ЦЕЛЬ РАБОТЫ
+% -----------------------------------------------------------------------------
+\section{Цель работы}
+
+Изучить принцип работы порождающего конечного автомата и освоить процесс пошагового построения цепочек языка на основе заданных правил формальной грамматики.
+
+% -----------------------------------------------------------------------------
+% 2 ИСХОДНАЯ ГРАММАТИКА
+% -----------------------------------------------------------------------------
+\section{Исходная грамматика}
+
+Определение грамматики:
+\[
+    G = \langle V_T, V_N, P, C \rangle.
+\]
+
+где $V_T$ --- множество терминальных символов, $V_N$ --- множество нетерминальных символов, $P$ --- множество правил вывода, $C$ --- начальный символ грамматики.
+
+Терминальные символы:
+\[
+    V_T = \{\text{а, е, г, и, м, н, о, р, с, т}\}.
+\]
+
+Нетерминальные символы:
+\[
+    V_N = \{\text{C, B, K}\}.
+\]
+
+Начальный символ:
+\[
+    C.
+\]
+
+Система правил грамматики:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{55mm}>{\raggedright\arraybackslash}p{55mm}}
+    1. C $\rightarrow$ гB & 9. K $\rightarrow$ сK \\
+    2. C $\rightarrow$ аB & 10. K $\rightarrow$ иK \\
+    3. C $\rightarrow$ сB & 11. K $\rightarrow$ мK \\
+    4. B $\rightarrow$ еK & 12. K $\rightarrow$ нK \\
+    5. B $\rightarrow$ нK & 13. K $\rightarrow$ еK \\
+    6. B $\rightarrow$ иK & 14. K $\rightarrow$ оK \\
+    7. K $\rightarrow$ рK & 15. K $\rightarrow$ ъ \\
+    8. K $\rightarrow$ аK & \\
+\end{tabular}
+\end{center}
+
+В данной работе символ «ъ» используется как завершающий символ построения цепочки.
+
+Для проверки работы порождающего конечного автомата были построены следующие цепочки:
+
+\begin{enumerate}
+\item Цепочка «герман».
+
+Последовательность правил: 1 $\rightarrow$ 4 $\rightarrow$ 7 $\rightarrow$ 11 $\rightarrow$ 8 $\rightarrow$ 12 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    \begin{aligned}
+    C &\rightarrow \text{г}B \rightarrow \text{ге}K \rightarrow \text{гер}K \rightarrow \text{герм}K \\
+      &\rightarrow \text{герма}K \rightarrow \text{герман}K \rightarrow \text{герман}.
+    \end{aligned}
+\]
+
+\item Цепочка «герасим».
+
+Последовательность правил: 1 $\rightarrow$ 4 $\rightarrow$ 7 $\rightarrow$ 8 $\rightarrow$ 9 $\rightarrow$ 10 $\rightarrow$ 11 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    \begin{aligned}
+    C &\rightarrow \text{г}B \rightarrow \text{ге}K \rightarrow \text{гер}K \rightarrow \text{гера}K \\
+      &\rightarrow \text{герас}K \rightarrow \text{гераси}K \rightarrow \text{герасим}K \rightarrow \text{герасим}.
+    \end{aligned}
+\]
+
+\item Цепочка «симон».
+
+Последовательность правил: 3 $\rightarrow$ 6 $\rightarrow$ 11 $\rightarrow$ 14 $\rightarrow$ 12 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    C \rightarrow \text{с}B \rightarrow \text{си}K \rightarrow \text{сим}K \rightarrow \text{симо}K \rightarrow \text{симон}K \rightarrow \text{симон}.
+\]
+
+\item Цепочка «семен».
+
+Последовательность правил: 3 $\rightarrow$ 4 $\rightarrow$ 11 $\rightarrow$ 13 $\rightarrow$ 12 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    C \rightarrow \text{с}B \rightarrow \text{се}K \rightarrow \text{сем}K \rightarrow \text{семе}K \rightarrow \text{семен}K \rightarrow \text{семен}.
+\]
+
+\item Цепочка «анна».
+
+Последовательность правил: 2 $\rightarrow$ 5 $\rightarrow$ 12 $\rightarrow$ 8 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    C \rightarrow \text{а}B \rightarrow \text{ан}K \rightarrow \text{анн}K \rightarrow \text{анна}K \rightarrow \text{анна}.
+\]
+
+\item Цепочка «анисим».
+
+Последовательность правил: 2 $\rightarrow$ 5 $\rightarrow$ 10 $\rightarrow$ 9 $\rightarrow$ 10 $\rightarrow$ 11 $\rightarrow$ 15.
+
+Построение цепочки:
+\[
+    \begin{aligned}
+    C &\rightarrow \text{а}B \rightarrow \text{ан}K \rightarrow \text{ани}K \rightarrow \text{анис}K \\
+      &\rightarrow \text{аниси}K \rightarrow \text{анисим}K \rightarrow \text{анисим}.
+    \end{aligned}
+\]
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% 3 ЭКРАННЫЕ ФОРМЫ
+% -----------------------------------------------------------------------------
+\section{Экранные формы}
+
+На рисунке 1 представлена форма с определением терминальных и нетерминальных символов грамматики.
+
+\placeholderfigure{img/symbols.png}{Терминальные и нетерминальные символы}
+
+На рисунке 2 представлена форма с правилами грамматики с первого по четвертое.
+
+\placeholderfigure{img/rules-1-4.png}{Правила грамматики 1--4}
+
+На рисунке 3 представлена форма с правилами грамматики с пятого по восьмое.
+
+\placeholderfigure{img/rules-5-8.png}{Правила грамматики 5--8}
+
+На рисунке 4 представлена форма с правилами грамматики с девятого по двенадцатое.
+
+\placeholderfigure{img/rules-9-12.png}{Правила грамматики 9--12}
+
+На рисунке 5 представлена форма с правилами грамматики с тринадцатого по пятнадцатое.
+
+\placeholderfigure{img/rules-13-15.png}{Правила грамматики 13--15}
+
+На рисунке 6 представлено построение цепочек «герман» и «герасим».
+
+\placeholderfigure{img/chains-german-gerasim.png}{Цепочки «герман» и «герасим»}
+
+На рисунке 7 представлено построение цепочек «симон» и «семен».
+
+\placeholderfigure{img/chains-simon-semen.png}{Цепочки «симон» и «семен»}
+
+На рисунке 8 представлено построение цепочек «анна» и «анисим».
+
+\placeholderfigure{img/chains-anna-anisim.png}{Цепочки «анна» и «анисим»}
+
+% -----------------------------------------------------------------------------
+% 4 ЗАКЛЮЧЕНИЕ
+% -----------------------------------------------------------------------------
+\section{Заключение}
+
+В ходе выполнения лабораторной работы была изучена работа порождающего конечного автомата и выполнено построение цепочек языка на основе заданной формальной грамматики.
+
+В процессе работы был рассмотрен принцип функционирования порождающего конечного автомата на основе праволинейной грамматики, в которой нетерминальные символы $C$, $B$ и $K$ выступают состояниями автомата, а правила грамматики определяют переходы между состояниями с генерацией терминальных символов.
+
+На практике был освоен процесс пошагового вывода контрольных цепочек «герман», «герасим», «симон», «семен», «анна» и «анисим» с фиксацией промежуточных состояний и последовательности применяемых правил.
+
+В результате выполнения лабораторной работы были получены навыки построения цепочек праволинейной грамматики и анализа работы порождающего конечного автомата.
+
+\end{document}
