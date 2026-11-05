@@ -1,0 +1,91 @@
+% Сборка: powershell -ExecutionPolicy Bypass -File ./build.ps1
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[russian]{babel}
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\usepackage[a4paper,left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{indentfirst,graphicx,array,caption,titlesec,amsmath,pdfpages}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Проектирование интерфейса и экранные формы партнёрского портала},pdfauthor={Михалицын Е. В.}}
+\renewcommand{\baselinestretch}{1.3}
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{3em}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\captionsetup{labelsep=endash,font=small}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{10pt}
+\setcounter{tocdepth}{1}
+\pagestyle{empty} % Сквозные номера добавляет verify_report.py --finalize.
+\newcommand{\appformpage}[3]{%
+  \clearpage
+  \includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}\refstepcounter{figure}\label{#3}}]{print/#1.pdf}%
+}
+\definecolor{wfInk}{HTML}{20242A}
+\definecolor{wfLine}{HTML}{858B92}
+\definecolor{wfPale}{HTML}{F4F5F6}
+\definecolor{wfActive}{HTML}{DCE1E6}
+\begin{document}
+\begin{titlepage}
+\newgeometry{left=30mm,right=10mm,top=20mm,bottom=20mm}
+\renewcommand{\baselinestretch}{1.33}\normalsize
+\begin{center}
+{\fontsize{12}{14}\selectfont
+    МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    РОССИЙСКОЙ ФЕДЕРАЦИИ\\
+    ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ\\
+    ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    «ВЯТСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»\\
+    Институт математики и информационных систем\\
+    Факультет автоматики и вычислительной техники\\
+    Кафедра электронных вычислительных машин
+}
+\end{center}
+\vspace{12mm}
+{\fontsize{10}{12}\selectfont
+    \hspace{90mm} Дата сдачи на проверку:
+
+    \hspace{90mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+
+    \hspace{90mm} Проверено:
+
+    \hspace{90mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+}
+\vspace{10mm}
+\begin{center}
+    Отчёт\\
+    по дисциплине\\
+    «Разработка веб-приложений»\\
+    «Проектирование интерфейса\\
+    и экранные формы»
+\end{center}
+\vspace{18mm}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+Выполнил студент гр. ИВТб-3303-05-00 &
+\rule[-0.5mm]{35mm}{0.15mm}\,/Михалицын Е.В./ \\
+&
+\makebox[35mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Михалицын Е.В./}
+\\[5mm]
+Проверил преподаватель &
+\rule[-0.5mm]{35mm}{0.15mm}\,/Самоделкин П.А./ \\
+&
+\makebox[35mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Самоделкин П.А./}
+\\[5mm]
+Работа защищена &
+«\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+\end{tabular*}
+\vfill
+\begin{center}
+    Киров 2026
+\end{center}
+\end{titlepage}
+\restoregeometry
+\setcounter{page}{2}
+\input{report-body.tex}
+\end{document}
