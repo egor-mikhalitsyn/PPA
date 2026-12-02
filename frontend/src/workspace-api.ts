@@ -1,0 +1,11 @@
+export type Manager = { name: string; telegramUrl: string | null; maxUrl: string | null };
+export type Question = { id: number; partnerId: number; leadId: number | null; subject: string; body: string; answer: string | null; status: 'Open' | 'Answered' | 'Closed'; createdAt: string; answeredAt: string | null };
+export type Terms = { id: number; effectiveFrom: string; model: 'OneTime' | 'Recurring'; percent: number; description: string; service: string; calculation: 'Percent' | 'Fixed'; fixedAmount: number; isDefault: boolean };
+export type Reward = { id: number; leadId: number; receiptId: string; customerPayment: number; customerPaidAt: string; percent: number; amount: number; status: 'Accrued' | 'Approved' | 'Paid'; approvedAt: string | null; paidAt: string | null; payoutReference: string | null; calculation: 'Percent' | 'Fixed' };
+export type Finance = { terms: Terms[]; entries: Reward[]; accrued: number; approved: number; paid: number; paymentsConfigured: boolean; syncMessage: string | null; syncedAt: string | null };
+export type Notification = { id: number; title: string; href: string; createdAt: string; readAt: string | null };
+export type Notifications = { items: Notification[]; unreadCount: number };
+export type Progress = { materialId: number; readAt: string; isCurrent: boolean };
+export type ClientResource = { id: number; shareKey: string; title: string; summary: string; body: string; service: string; sourceUrl: string | null; isPublished: boolean; updatedAt: string };
+export type Integration = { useMock: boolean; configured: boolean; connected: boolean; accountUrl: string | null; tokenExpiresAt: string | null; lastSuccessAt: string | null; lastError: string | null; paymentsConfigured: boolean; partnerFieldId: number; serviceFieldId: number };
+export type LeadHistory = { id: number; kind: string; status: string; observedAt: string; sourceUpdatedAt: string };

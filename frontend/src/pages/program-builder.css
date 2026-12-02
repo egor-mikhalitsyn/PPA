@@ -1,0 +1,14 @@
+.program-builder,.offering-catalog{font-size:16px;max-width:1200px}
+.program-builder .intro,.offering-catalog .intro{font-size:16px}
+.program-builder input,.program-builder textarea,.program-builder select,.program-builder button,.program-builder label,.program-builder .muted,.reward-rule-form label,.reward-rule-form input,.reward-rule-form select,.reward-rule-form textarea{font-size:14px}
+.program-builder h2,.offering-catalog h2{font-size:19px}.program-builder h3,.offering-catalog h3{font-size:17px}
+.builder-tabs{flex-direction:row;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.program-builder .workspace-panel{padding:24px}.program-builder .workspace-panel>label{margin-top:18px}
+.program-builder input,.program-builder select{height:40px}.program-builder input[type=color]{width:90px;padding:4px}
+.program-builder .knowledge-checkbox{flex-direction:row;align-items:center}.program-builder .knowledge-checkbox input{width:18px;height:18px}
+.offering-list{display:grid;gap:10px}.offering-list button{display:flex;justify-content:space-between;gap:15px;text-align:left;flex-wrap:wrap}.offering-list button strong{font-size:15px}.offering-list button span{font-size:14px;color:var(--secondary)}
+.offering-catalog .knowledge-card p,.offering-catalog .workspace-panel p{font-size:16px}.offering-catalog .knowledge-card button,.offering-catalog .button{font-size:14px}.offering-catalog .offering-details{padding:24px}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis;max-width:145px}.login-brand>span:last-child{max-width:350px}
+.sidebar-brand .brand{min-width:0;flex:1}.sidebar-brand .brand-icon,.sidebar-brand .icon-button{flex-shrink:0}
+.program-builder select,.reward-rule-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23626b7a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+@media(max-width:650px){.program-builder .workspace-panel,.offering-catalog .offering-details{padding:18px}.program-builder .form-grid{grid-template-columns:1fr}.builder-tabs button{flex:1}.program-builder .workspace-actions{flex-wrap:wrap}}
