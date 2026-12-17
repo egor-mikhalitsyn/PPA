@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /source
+COPY Directory.Build.props global.json PartnerPortal.sln ./
+COPY src ./src
+COPY .config ./.config
+RUN dotnet publish src/PartnerPortal.Api/PartnerPortal.Api.csproj -c Release -o /app
+RUN dotnet tool restore && dotnet tool run dotnet-ef migrations bundle --project src/PartnerPortal.Infrastructure --startup-project src/PartnerPortal.Infrastructure --configuration Release --output /app/efbundle
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /app .
+RUN mkdir /keys && chown $APP_UID /keys
+ENV ASPNETCORE_HTTP_PORTS=8080 ASPNETCORE_ENVIRONMENT=Production
+EXPOSE 8080
+USER $APP_UID
+ENTRYPOINT ["dotnet", "PartnerPortal.Api.dll"]

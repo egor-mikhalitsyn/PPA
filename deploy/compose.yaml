@@ -1,0 +1,87 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: partner_portal
+      POSTGRES_USER: partner_portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partner_portal -d partner_portal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      portal:
+        ipv4_address: 10.74.80.4
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    environment: &api_environment
+      ConnectionStrings__DefaultConnection: Host=db;Database=partner_portal;Username=partner_portal;Password=${POSTGRES_PASSWORD}
+      Portal__AllowedOrigins__0: https://${PORTAL_DOMAIN:?Set PORTAL_DOMAIN}
+      AllowedHosts: ${PORTAL_DOMAIN}
+      DataProtection__KeyPath: /keys
+      ReverseProxy__KnownProxy: 10.74.80.3
+      AmoCrm__UseMock: ${AMO_USE_MOCK:-false}
+      AmoCrm__BaseUrl: ${AMO_BASE_URL:-}
+      AmoCrm__ClientId: ${AMO_CLIENT_ID:-}
+      AmoCrm__ClientSecret: ${AMO_CLIENT_SECRET:-}
+      AmoCrm__RedirectUri: ${AMO_REDIRECT_URI:-}
+      AmoCrm__PartnerFieldId: ${AMO_PARTNER_FIELD_ID:-0}
+      AmoCrm__ServiceFieldId: ${AMO_SERVICE_FIELD_ID:-0}
+      AmoCrm__CustomerNameFieldId: ${AMO_CUSTOMER_FIELD_ID:-0}
+      AmoCrm__PaymentRecordsFieldId: ${AMO_PAYMENT_RECORDS_FIELD_ID:-0}
+      AmoCrm__PaymentAmountFieldId: ${AMO_PAYMENT_AMOUNT_FIELD_ID:-0}
+      AmoCrm__PaymentDateFieldId: ${AMO_PAYMENT_DATE_FIELD_ID:-0}
+      AmoCrm__PaymentReferenceFieldId: ${AMO_PAYMENT_REFERENCE_FIELD_ID:-0}
+    volumes: ["data_protection:/keys"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      portal:
+        ipv4_address: 10.74.80.2
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["caddy_data:/data", "caddy_config:/config"]
+    depends_on: [api]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://api:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      portal:
+        ipv4_address: 10.74.80.3
+  migrate:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    profiles: [tools]
+    entrypoint: ["./efbundle"]
+    environment: *api_environment
+    volumes: ["data_protection:/keys"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [portal]
+volumes:
+  postgres_data:
+  data_protection:
+  caddy_data:
+  caddy_config:
+networks:
+  portal:
+    ipam:
+      config:
+        - subnet: 10.74.80.0/24
