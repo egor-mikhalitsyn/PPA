@@ -1,0 +1,230 @@
+\reserveheading
+\subsection{AdminAudits --- Действие администратора}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & bigint & нет & PK, IDENTITY\\\hline
+Action & character varying(100) & нет & \\\hline
+ActorUserId & integer & да & FK\\\hline
+OccurredAt & timestamp with time zone & нет & \\\hline
+TargetId & integer & нет & \\\hline
+TargetType & character varying(50) & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{AmoCrmTokens --- Токены интеграции}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK\\\hline
+AccessToken & text & нет & \\\hline
+ExpiresAt & timestamp with time zone & нет & \\\hline
+RefreshToken & text & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{ClientResources --- Материал для заказчика}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+Body & character varying(50000) & нет & \\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+IsPublished & boolean & нет & \\\hline
+Service & character varying(100) & нет & \\\hline
+ShareKey & character varying(32) & нет & UNIQUE\\\hline
+SourceUrl & character varying(2000) & да & \\\hline
+Summary & character varying(1000) & нет & \\\hline
+Title & character varying(200) & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{KnowledgeCategories --- Категория знаний}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+Description & character varying(500) & нет & \\\hline
+IsPublished & boolean & нет & \\\hline
+Name & character varying(100) & нет & \\\hline
+SeedKey & character varying(100) & нет & UNIQUE\\\hline
+SortOrder & integer & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{KnowledgeFavorites --- Избранный материал}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+MaterialId & integer & нет & PK, FK\\\hline
+UserId & integer & нет & PK, FK\\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{KnowledgeMaterials --- Материал знаний}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+Body & text & нет & \\\hline
+CategoryId & integer & нет & FK\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+IsPublished & boolean & нет & \\\hline
+IsStartHere & boolean & нет & \\\hline
+Kind & character varying(20) & нет & \\\hline
+LongScript & text & да & \\\hline
+Scenario & character varying(200) & нет & \\\hline
+SeedKey & character varying(100) & нет & UNIQUE\\\hline
+Service & character varying(100) & нет & \\\hline
+ShortScript & text & да & \\\hline
+SortOrder & integer & нет & \\\hline
+SourceUrl & character varying(2000) & да & \\\hline
+Summary & character varying(1000) & нет & \\\hline
+Tags & text[] & нет & \\\hline
+Title & character varying(200) & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+UpdatedByUserId & integer & да & FK\\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{KnowledgeProgress --- Прочтение материала}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+MaterialId & integer & нет & PK, FK\\\hline
+UserId & integer & нет & PK, FK\\\hline
+MaterialUpdatedAt & timestamp with time zone & нет & \\\hline
+ReadAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{LeadHistoryEvents --- Событие истории}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & bigint & нет & PK, IDENTITY\\\hline
+Kind & character varying(30) & нет & \\\hline
+LeadId & bigint & нет & \\\hline
+ObservedAt & timestamp with time zone & нет & \\\hline
+PartnerId & integer & нет & FK\\\hline
+PipelineId & bigint & нет & \\\hline
+SourceUpdatedAt & timestamp with time zone & нет & \\\hline
+StatusId & bigint & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{LeadObservations --- Последнее наблюдение}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+LeadId & bigint & нет & PK\\\hline
+PartnerId & integer & нет & PK, FK\\\hline
+ObservedAt & timestamp with time zone & нет & \\\hline
+PipelineId & bigint & нет & \\\hline
+SourceUpdatedAt & timestamp with time zone & нет & \\\hline
+StatusId & bigint & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{Partners --- Партнёр}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+AmoPartnerIdentifier & character varying(100) & нет & UNIQUE\\\hline
+AmoTag & character varying(200) & да & UNIQUE\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+IsActive & boolean & нет & \\\hline
+Name & character varying(200) & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{PartnerManagers --- Контакты менеджера}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+MaxUrl & character varying(500) & да & \\\hline
+Name & character varying(200) & нет & \\\hline
+PartnerId & integer & нет & FK, UNIQUE\\\hline
+TelegramUrl & character varying(500) & да & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{PartnerNotifications --- Уведомление}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & bigint & нет & PK, IDENTITY\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+EventKey & character varying(200) & нет & \\\hline
+HistoryEventId & bigint & да & \\\hline
+Kind & character varying(30) & нет & \\\hline
+LeadId & bigint & да & \\\hline
+MaterialId & integer & да & \\\hline
+PartnerId & integer & нет & FK\\\hline
+ReadAt & timestamp with time zone & да & \\\hline
+Title & character varying(300) & нет & \\\hline
+\end{longtable}\endgroup
+Уникальное сочетание: PartnerId, EventKey.\par
+\reserveheading
+\subsection{PartnerQuestions --- Обращение}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+Answer & character varying(5000) & да & \\\hline
+AnsweredAt & timestamp with time zone & да & \\\hline
+Body & character varying(5000) & нет & \\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+LeadId & bigint & да & \\\hline
+PartnerId & integer & нет & FK\\\hline
+Status & character varying(20) & нет & \\\hline
+Subject & character varying(200) & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+\reserveheading
+\subsection{RewardEntries --- Начисление}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+Amount & numeric(18,2) & нет & \\\hline
+ApprovedAt & timestamp with time zone & да & \\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+CustomerPaidAt & timestamp with time zone & нет & \\\hline
+CustomerPayment & numeric(18,2) & нет & \\\hline
+LeadId & bigint & нет & \\\hline
+PaidAt & timestamp with time zone & да & \\\hline
+PartnerId & integer & нет & FK\\\hline
+PayoutReference & character varying(200) & да & \\\hline
+Percent & numeric(5,2) & нет & \\\hline
+ReceiptId & character varying(200) & нет & \\\hline
+Status & character varying(20) & нет & \\\hline
+TermsId & integer & нет & FK\\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+Уникальное сочетание: PartnerId, LeadId, ReceiptId.\par
+\reserveheading
+\subsection{RewardTerms --- Условия вознаграждения}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+Description & character varying(2000) & нет & \\\hline
+EffectiveFrom & date & нет & \\\hline
+Model & character varying(20) & нет & \\\hline
+PartnerId & integer & нет & FK\\\hline
+Percent & numeric(5,2) & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup
+Уникальное сочетание: PartnerId, EffectiveFrom.\par
+\reserveheading
+\subsection{StatusMappings --- Публичный статус}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+AmoPipelineId & bigint & нет & \\\hline
+AmoStatusId & bigint & нет & \\\hline
+Category & character varying(20) & нет & \\\hline
+IsVisible & boolean & нет & \\\hline
+PublicName & character varying(100) & нет & \\\hline
+SortOrder & integer & нет & \\\hline
+\end{longtable}\endgroup
+Уникальное сочетание: AmoPipelineId, AmoStatusId.\par
+\reserveheading
+\subsection{Users --- Пользователь}
+\begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{42mm}|p{42mm}|p{19mm}|p{40mm}|}\hline Атрибут & Тип PostgreSQL & NULL & Ограничение\\\hline\endhead
+Id & integer & нет & PK, IDENTITY\\\hline
+CreatedAt & timestamp with time zone & нет & \\\hline
+IsActive & boolean & нет & \\\hline
+Login & character varying(100) & нет & UNIQUE\\\hline
+PartnerId & integer & да & FK\\\hline
+PasswordHash & character varying(1024) & нет & \\\hline
+Role & character varying(20) & нет & \\\hline
+SessionVersion & integer & нет & \\\hline
+UpdatedAt & timestamp with time zone & нет & \\\hline
+\end{longtable}\endgroup

@@ -1,0 +1,207 @@
+{
+  "diagrams": [
+    {
+      "id": "idef_a-0",
+      "title": "IDEF0. Контекстная диаграмма A-0",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "idef_a0",
+      "title": "IDEF0. Основные функции A0",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "idef_a2",
+      "title": "IDEF0. Сделки и вознаграждения A2",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "uc_partner",
+      "title": "UML. Варианты использования партнёра",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "uc_admin",
+      "title": "UML. Администратор и публичный доступ",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "dfd_context",
+      "title": "DFD. Контекстная диаграмма",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 820,
+      "scale": 0.5626439393939393,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "dfd_logical",
+      "title": "DFD. Логическая модель потоков данных",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 1080,
+      "scale": 0.44701481481481475,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "db_concept",
+      "title": "IDEF1X. Концептуальная модель",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1500,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "db_logical",
+      "title": "IDEF1X. Логическая модель",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1500,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "db_physical",
+      "title": "IDEF1X. Физическая модель PostgreSQL",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1500,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "class_services",
+      "title": "UML. Основные сервисы портала",
+      "width": 841.89,
+      "height": 595.276,
+      "source_width": 1320,
+      "source_height": 1000,
+      "scale": 0.4827759999999999,
+      "paper": "A4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "seq_login",
+      "title": "UML. Вход пользователя",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1110,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "seq_lead",
+      "title": "UML. Просмотр своей сделки",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1024,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "seq_reward",
+      "title": "UML. Учёт подтверждённой оплаты",
+      "width": 595.276,
+      "height": 841.89,
+      "source_width": 1040,
+      "source_height": 1196,
+      "scale": 0.4769961538461538,
+      "paper": "A4",
+      "orientation": "portrait"
+    }
+  ],
+  "entities": 22,
+  "fields": 202,
+  "source": "src/PartnerPortal.Infrastructure/Persistence/Migrations/PortalDbContextModelSnapshot.cs",
+  "source_sha256": "4b52accdf970bc9a66c7fd7cd3c4999d8768602a38c32c35f757766070c49f1e",
+  "shown_fields": {
+    "Partner": [
+      "Id",
+      "OrganizationId",
+      "Name",
+      "AmoPartnerIdentifier",
+      "IsActive"
+    ],
+    "User": [
+      "Id",
+      "OrganizationId",
+      "PartnerId",
+      "Login",
+      "PasswordHash",
+      "Role"
+    ],
+    "RewardTerms": [
+      "Id",
+      "OrganizationId",
+      "PartnerId",
+      "EffectiveFrom",
+      "Percent",
+      "Calculation",
+      "FixedAmount"
+    ],
+    "PartnerQuestion": [
+      "Id",
+      "OrganizationId",
+      "PartnerId",
+      "LeadId",
+      "Subject",
+      "Status"
+    ],
+    "RewardEntry": [
+      "Id",
+      "OrganizationId",
+      "PartnerId",
+      "TermsId",
+      "LeadId",
+      "ReceiptId",
+      "Amount",
+      "Status"
+    ]
+  },
+  "issues": []
+}

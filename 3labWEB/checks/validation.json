@@ -1,0 +1,390 @@
+{
+  "passed": true,
+  "page_count": 26,
+  "figure_count": 14,
+  "entities": 22,
+  "attributes": 202,
+  "checks": [
+    {
+      "check": "Source snapshot unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No diagram layout overflow",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Full source metadata retained",
+      "passed": true,
+      "detail": 22
+    },
+    {
+      "check": "Unique attributes and complete SQL types",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Selected attributes match domain classes independently",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Editable CASE pages match all figures",
+      "passed": true,
+      "detail": {
+        "pages": 14
+      }
+    },
+    {
+      "check": "Every CASE shape and connector fits its A4 page",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Report includes all figures in caption order",
+      "passed": true,
+      "detail": {
+        "figures": 14
+      }
+    },
+    {
+      "check": "Concise report retains 14 main diagrams",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "check": "No filled circle junctions on IDEF0 or UML diagrams",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "IDEF0 arrows have only horizontal and vertical segments",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "IDEF0 arrows do not cross each other",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Caption idef_a-0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet idef_a-0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone idef_a-0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption idef_a0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet idef_a0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone idef_a0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption idef_a2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet idef_a2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone idef_a2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption uc_partner",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet uc_partner",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone uc_partner",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption uc_admin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet uc_admin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone uc_admin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption dfd_context",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet dfd_context",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone dfd_context",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption dfd_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet dfd_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone dfd_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption db_concept",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet db_concept",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone db_concept",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption db_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet db_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone db_logical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption db_physical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet db_physical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone db_physical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption class_services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet class_services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone class_services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption seq_login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet seq_login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone seq_login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption seq_lead",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet seq_lead",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone seq_lead",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Caption seq_reward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 print sheet seq_reward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "A4 standalone seq_reward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All figure files exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "All figure ink remains inside A4 with at least 25pt margins",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Physical diagram includes all declared key fields",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Minimum print text is at least 7 points",
+      "passed": true,
+      "detail": {
+        "idef_a-0": 9.0,
+        "idef_a0": 9.0,
+        "idef_a2": 9.0,
+        "uc_partner": 9.0,
+        "uc_admin": 9.0,
+        "dfd_context": 9.0,
+        "dfd_logical": 7.15,
+        "db_concept": 7.63,
+        "db_logical": 7.63,
+        "db_physical": 7.63,
+        "class_services": 7.72,
+        "seq_login": 7.63,
+        "seq_lead": 7.63,
+        "seq_reward": 7.63
+      }
+    },
+    {
+      "check": "All scalar attributes counted",
+      "passed": true,
+      "detail": 202
+    },
+    {
+      "check": "No unresolved references or TeX overflow",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Complete report is at most 30 pages",
+      "passed": true,
+      "detail": {
+        "pages": 26,
+        "includes": "title, contents, figures, references"
+      }
+    },
+    {
+      "check": "Every report page is A4 in portrait or landscape",
+      "passed": true,
+      "detail": {
+        "A4": 26,
+        "other": []
+      }
+    },
+    {
+      "check": "No report text or graphics outside page",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Figure references and contents use actual PDF page numbers",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "No blank pages",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "No missing Unicode glyphs",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "No unresolved PDF references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All five core tables present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Lab 3 name and number on title page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Title page follows lab 1 template",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Sequential page numbers",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "pdf_sha256": "a75769c9f3a9102edb7a6dd0a142d761467190ba7b436c23ca3f0262d7a76976"
+}

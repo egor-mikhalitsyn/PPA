@@ -1,0 +1,1748 @@
+{
+  "AdminAudit": {
+    "name": "AdminAudit",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Action",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ActorUserId",
+        "clr": "int?",
+        "sql": "integer",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "OccurredAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "TargetId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "TargetType",
+        "clr": "string",
+        "sql": "character varying(50)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "ActorUserId"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "User",
+        "fk": [
+          "ActorUserId"
+        ],
+        "delete": "SetNull"
+      }
+    ],
+    "table": "AdminAudits"
+  },
+  "AmoCrmToken": {
+    "name": "AmoCrmToken",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "AccessToken",
+        "clr": "string",
+        "sql": "text",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ExpiresAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "RefreshToken",
+        "clr": "string",
+        "sql": "text",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [],
+    "relations": [],
+    "table": "AmoCrmTokens"
+  },
+  "ClientResource": {
+    "name": "ClientResource",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Body",
+        "clr": "string",
+        "sql": "character varying(50000)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsPublished",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Service",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ShareKey",
+        "clr": "string",
+        "sql": "character varying(32)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SourceUrl",
+        "clr": "string",
+        "sql": "character varying(2000)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Summary",
+        "clr": "string",
+        "sql": "character varying(1000)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Title",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "ShareKey"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [],
+    "table": "ClientResources"
+  },
+  "KnowledgeCategory": {
+    "name": "KnowledgeCategory",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Description",
+        "clr": "string",
+        "sql": "character varying(500)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsPublished",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Name",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SeedKey",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SortOrder",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "SeedKey"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [],
+    "table": "KnowledgeCategories"
+  },
+  "KnowledgeFavorite": {
+    "name": "KnowledgeFavorite",
+    "fields": [
+      {
+        "name": "MaterialId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": true
+      },
+      {
+        "name": "UserId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": true
+      }
+    ],
+    "pk": [
+      "UserId",
+      "MaterialId"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "MaterialId"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "KnowledgeMaterial",
+        "fk": [
+          "MaterialId"
+        ],
+        "delete": "Cascade"
+      },
+      {
+        "parent": "User",
+        "fk": [
+          "UserId"
+        ],
+        "delete": "Cascade"
+      }
+    ],
+    "table": "KnowledgeFavorites"
+  },
+  "KnowledgeMaterial": {
+    "name": "KnowledgeMaterial",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Body",
+        "clr": "string",
+        "sql": "text",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CategoryId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsPublished",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsStartHere",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Kind",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "LongScript",
+        "clr": "string",
+        "sql": "text",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Scenario",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SeedKey",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Service",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ShortScript",
+        "clr": "string",
+        "sql": "text",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SortOrder",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SourceUrl",
+        "clr": "string",
+        "sql": "character varying(2000)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Summary",
+        "clr": "string",
+        "sql": "character varying(1000)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Tags",
+        "clr": "string[]",
+        "sql": "text[]",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Title",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedByUserId",
+        "clr": "int?",
+        "sql": "integer",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "CategoryId"
+        ],
+        "unique": false,
+        "filtered": false
+      },
+      {
+        "columns": [
+          "SeedKey"
+        ],
+        "unique": true,
+        "filtered": false
+      },
+      {
+        "columns": [
+          "UpdatedByUserId"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "KnowledgeCategory",
+        "fk": [
+          "CategoryId"
+        ],
+        "delete": "Restrict"
+      },
+      {
+        "parent": "User",
+        "fk": [
+          "UpdatedByUserId"
+        ],
+        "delete": "SetNull"
+      }
+    ],
+    "table": "KnowledgeMaterials"
+  },
+  "KnowledgeProgress": {
+    "name": "KnowledgeProgress",
+    "fields": [
+      {
+        "name": "MaterialId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": true
+      },
+      {
+        "name": "UserId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": true
+      },
+      {
+        "name": "MaterialUpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ReadAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "UserId",
+      "MaterialId"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "MaterialId"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "KnowledgeMaterial",
+        "fk": [
+          "MaterialId"
+        ],
+        "delete": "Cascade"
+      },
+      {
+        "parent": "User",
+        "fk": [
+          "UserId"
+        ],
+        "delete": "Cascade"
+      }
+    ],
+    "table": "KnowledgeProgress"
+  },
+  "LeadHistoryEvent": {
+    "name": "LeadHistoryEvent",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Kind",
+        "clr": "string",
+        "sql": "character varying(30)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "LeadId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ObservedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "PipelineId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SourceUpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "StatusId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "PartnerId",
+          "LeadId",
+          "ObservedAt"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "LeadHistoryEvents"
+  },
+  "LeadObservation": {
+    "name": "LeadObservation",
+    "fields": [
+      {
+        "name": "LeadId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": true,
+        "fk": true
+      },
+      {
+        "name": "ObservedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PipelineId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SourceUpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "StatusId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "PartnerId",
+      "LeadId"
+    ],
+    "indexes": [],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "LeadObservations"
+  },
+  "Partner": {
+    "name": "Partner",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "AmoPartnerIdentifier",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "AmoTag",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsActive",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Name",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "AmoPartnerIdentifier"
+        ],
+        "unique": true,
+        "filtered": false
+      },
+      {
+        "columns": [
+          "AmoTag"
+        ],
+        "unique": true,
+        "filtered": true
+      }
+    ],
+    "relations": [],
+    "table": "Partners"
+  },
+  "PartnerManager": {
+    "name": "PartnerManager",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "MaxUrl",
+        "clr": "string",
+        "sql": "character varying(500)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Name",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "TelegramUrl",
+        "clr": "string",
+        "sql": "character varying(500)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "PartnerId"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "PartnerManagers"
+  },
+  "PartnerNotification": {
+    "name": "PartnerNotification",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "EventKey",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "HistoryEventId",
+        "clr": "long?",
+        "sql": "bigint",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Kind",
+        "clr": "string",
+        "sql": "character varying(30)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "LeadId",
+        "clr": "long?",
+        "sql": "bigint",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "MaterialId",
+        "clr": "int?",
+        "sql": "integer",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "ReadAt",
+        "clr": "DateTime?",
+        "sql": "timestamp with time zone",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Title",
+        "clr": "string",
+        "sql": "character varying(300)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "PartnerId",
+          "EventKey"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "PartnerNotifications"
+  },
+  "PartnerQuestion": {
+    "name": "PartnerQuestion",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Answer",
+        "clr": "string",
+        "sql": "character varying(5000)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "AnsweredAt",
+        "clr": "DateTime?",
+        "sql": "timestamp with time zone",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Body",
+        "clr": "string",
+        "sql": "character varying(5000)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "LeadId",
+        "clr": "long?",
+        "sql": "bigint",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "Status",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Subject",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "PartnerId",
+          "CreatedAt"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "PartnerQuestions"
+  },
+  "RewardEntry": {
+    "name": "RewardEntry",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "Amount",
+        "clr": "decimal",
+        "sql": "numeric(18,2)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ApprovedAt",
+        "clr": "DateTime?",
+        "sql": "timestamp with time zone",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CustomerPaidAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "CustomerPayment",
+        "clr": "decimal",
+        "sql": "numeric(18,2)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "LeadId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PaidAt",
+        "clr": "DateTime?",
+        "sql": "timestamp with time zone",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "PayoutReference",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Percent",
+        "clr": "decimal",
+        "sql": "numeric(5,2)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "ReceiptId",
+        "clr": "string",
+        "sql": "character varying(200)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Status",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "TermsId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "TermsId"
+        ],
+        "unique": false,
+        "filtered": false
+      },
+      {
+        "columns": [
+          "PartnerId",
+          "LeadId",
+          "ReceiptId"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      },
+      {
+        "parent": "RewardTerms",
+        "fk": [
+          "TermsId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "RewardEntries"
+  },
+  "RewardTerms": {
+    "name": "RewardTerms",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Description",
+        "clr": "string",
+        "sql": "character varying(2000)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "EffectiveFrom",
+        "clr": "DateOnly",
+        "sql": "date",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Model",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "Percent",
+        "clr": "decimal",
+        "sql": "numeric(5,2)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "PartnerId",
+          "EffectiveFrom"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "RewardTerms"
+  },
+  "StatusMapping": {
+    "name": "StatusMapping",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "AmoPipelineId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "AmoStatusId",
+        "clr": "long",
+        "sql": "bigint",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Category",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsVisible",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PublicName",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SortOrder",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "AmoPipelineId",
+          "AmoStatusId"
+        ],
+        "unique": true,
+        "filtered": false
+      }
+    ],
+    "relations": [],
+    "table": "StatusMappings"
+  },
+  "User": {
+    "name": "User",
+    "fields": [
+      {
+        "name": "Id",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": true,
+        "pk": true,
+        "fk": false
+      },
+      {
+        "name": "CreatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "IsActive",
+        "clr": "bool",
+        "sql": "boolean",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Login",
+        "clr": "string",
+        "sql": "character varying(100)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "PartnerId",
+        "clr": "int?",
+        "sql": "integer",
+        "nullable": true,
+        "identity": false,
+        "pk": false,
+        "fk": true
+      },
+      {
+        "name": "PasswordHash",
+        "clr": "string",
+        "sql": "character varying(1024)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "Role",
+        "clr": "string",
+        "sql": "character varying(20)",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "SessionVersion",
+        "clr": "int",
+        "sql": "integer",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      },
+      {
+        "name": "UpdatedAt",
+        "clr": "DateTime",
+        "sql": "timestamp with time zone",
+        "nullable": false,
+        "identity": false,
+        "pk": false,
+        "fk": false
+      }
+    ],
+    "pk": [
+      "Id"
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "Login"
+        ],
+        "unique": true,
+        "filtered": false
+      },
+      {
+        "columns": [
+          "PartnerId"
+        ],
+        "unique": false,
+        "filtered": false
+      }
+    ],
+    "relations": [
+      {
+        "parent": "Partner",
+        "fk": [
+          "PartnerId"
+        ],
+        "delete": "Restrict"
+      }
+    ],
+    "table": "Users"
+  }
+}

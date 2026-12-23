@@ -1,0 +1,35 @@
+\babel@toc {russian}{}\relax 
+\contentsline {figure}{\numberline {1}IDEF0. Контекстная диаграмма A-0}{7}{figure.1}%
+\contentsline {figure}{\numberline {2}IDEF0. Декомпозиция A0}{9}{figure.2}%
+\contentsline {figure}{\numberline {3}IDEF0. Декомпозиция A1}{12}{figure.3}%
+\contentsline {figure}{\numberline {4}IDEF0. Декомпозиция A2}{13}{figure.4}%
+\contentsline {figure}{\numberline {5}IDEF0. Декомпозиция A3}{14}{figure.5}%
+\contentsline {figure}{\numberline {6}IDEF0. Декомпозиция A4}{15}{figure.6}%
+\contentsline {figure}{\numberline {7}IDEF0. Декомпозиция A5}{16}{figure.7}%
+\contentsline {figure}{\numberline {8}IDEF0. Декомпозиция A6}{17}{figure.8}%
+\contentsline {figure}{\numberline {9}UML Use Case. Возможности партнёра и посетителя}{21}{figure.9}%
+\contentsline {figure}{\numberline {10}UML Use Case. Администрирование и взаимодействие с amoCRM}{22}{figure.10}%
+\contentsline {figure}{\numberline {11}UML Use Case. Включение и условное расширение}{23}{figure.11}%
+\contentsline {figure}{\numberline {12}DFD. Контекстный уровень, процесс 0}{26}{figure.12}%
+\contentsline {figure}{\numberline {13}DFD. Логический уровень: процессы и хранилища}{29}{figure.13}%
+\contentsline {figure}{\numberline {14}IDEF1X. Концептуальная модель: доступ, аудит и интеграция}{32}{figure.14}%
+\contentsline {figure}{\numberline {15}IDEF1X. Концептуальная модель: знания и публичные материалы}{33}{figure.15}%
+\contentsline {figure}{\numberline {16}IDEF1X. Концептуальная модель: обращения и вознаграждения}{34}{figure.16}%
+\contentsline {figure}{\numberline {17}IDEF1X. Концептуальная модель: наблюдения, история и уведомления}{35}{figure.17}%
+\contentsline {figure}{\numberline {18}IDEF1X. Логическая модель: доступ, аудит и интеграция}{37}{figure.18}%
+\contentsline {figure}{\numberline {19}IDEF1X. Логическая модель: знания и публичные материалы}{38}{figure.19}%
+\contentsline {figure}{\numberline {20}IDEF1X. Логическая модель: обращения и вознаграждения}{39}{figure.20}%
+\contentsline {figure}{\numberline {21}IDEF1X. Логическая модель: наблюдения, история и уведомления}{40}{figure.21}%
+\contentsline {figure}{\numberline {22}IDEF1X. Физическая модель: доступ, аудит и интеграция}{43}{figure.22}%
+\contentsline {figure}{\numberline {23}IDEF1X. Физическая модель: знания и публичные материалы}{44}{figure.23}%
+\contentsline {figure}{\numberline {24}IDEF1X. Физическая модель: обращения и вознаграждения}{45}{figure.24}%
+\contentsline {figure}{\numberline {25}IDEF1X. Физическая модель: наблюдения, история и уведомления}{46}{figure.25}%
+\contentsline {figure}{\numberline {26}UML. Классы предметной области}{50}{figure.26}%
+\contentsline {figure}{\numberline {27}UML. Сервисы доступа и сохранения данных}{51}{figure.27}%
+\contentsline {figure}{\numberline {28}UML. Сделки, кабинет и интеграция с amoCRM}{52}{figure.28}%
+\contentsline {figure}{\numberline {29}UML Sequence. UC01 --- вход в портал}{54}{figure.29}%
+\contentsline {figure}{\numberline {30}UML Sequence. UC11 --- создание партнёра}{56}{figure.30}%
+\contentsline {figure}{\numberline {31}UML Sequence. UC03 --- просмотр своей сделки}{58}{figure.31}%
+\contentsline {figure}{\numberline {32}UML Sequence. UC07 / UC15 --- обращение и ответ}{60}{figure.32}%
+\contentsline {figure}{\numberline {33}UML Sequence. UC09 --- расчёт вознаграждения}{62}{figure.33}%
+\contentsline {figure}{\numberline {34}UML Sequence. UC17 --- подтверждение и отметка выплаты}{64}{figure.34}%

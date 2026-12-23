@@ -1,0 +1,19 @@
+\begingroup\fontsize{9}{11}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{8mm}|p{29mm}|p{32mm}|p{26mm}|p{17mm}|p{17mm}|p{14mm}|}\caption{Каталог отношений IDEF1X}\label{tab:relations}\\\hline Код & Родитель & Потомок & FK & Родитель для потомка & Потомки для родителя & Удаление\\\hline\endfirsthead\hline Код & Родитель & Потомок & FK & Родитель для потомка & Потомки для родителя & Удаление\\\hline\endhead
+R1 & User & AdminAudit & ActorUserId & 0..1 & 0..N & SetNull\\\hline
+R2 & KnowledgeMaterial & KnowledgeFavorite & MaterialId & 1 & 0..N & Cascade\\\hline
+R3 & User & KnowledgeFavorite & UserId & 1 & 0..N & Cascade\\\hline
+R4 & KnowledgeCategory & KnowledgeMaterial & CategoryId & 1 & 0..N & Restrict\\\hline
+R5 & User & KnowledgeMaterial & UpdatedByUserId & 0..1 & 0..N & SetNull\\\hline
+R6 & KnowledgeMaterial & KnowledgeProgress & MaterialId & 1 & 0..N & Cascade\\\hline
+R7 & User & KnowledgeProgress & UserId & 1 & 0..N & Cascade\\\hline
+R8 & Partner & LeadHistoryEvent & PartnerId & 1 & 0..N & Restrict\\\hline
+R9 & Partner & LeadObservation & PartnerId & 1 & 0..N & Restrict\\\hline
+R10 & Partner & PartnerManager & PartnerId & 1 & 0..1 & Restrict\\\hline
+R11 & Partner & PartnerNotification & PartnerId & 1 & 0..N & Restrict\\\hline
+R12 & Partner & PartnerQuestion & PartnerId & 1 & 0..N & Restrict\\\hline
+R13 & Partner & RewardEntry & PartnerId & 1 & 0..N & Restrict\\\hline
+R14 & RewardTerms & RewardEntry & TermsId & 1 & 0..N & Restrict\\\hline
+R15 & Partner & RewardTerms & PartnerId & 1 & 0..N & Restrict\\\hline
+R16 & Partner & User & PartnerId & 0..1 & 0..N & Restrict\\\hline
+\end{longtable}\endgroup

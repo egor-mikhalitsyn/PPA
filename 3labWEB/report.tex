@@ -1,0 +1,88 @@
+% Сборка и проверка: powershell -ExecutionPolicy Bypass -File ./build.ps1
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{indentfirst,graphicx,array,longtable,caption,titlesec,pdfpages}
+\usepackage{amsmath}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Разработка веб-интерфейса PRM-системы с интеграцией amocrm. Лабораторная работа №3},pdfauthor={Михалицын Е. В.}}
+\renewcommand{\baselinestretch}{1.3}
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{\textemdash}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\captionsetup{labelsep=endash}
+\setcounter{tocdepth}{1}
+\pagestyle{empty} % Сквозные номера ставит verify_report.py после сборки.
+\newcommand{\modelpage}[3]{%
+  \clearpage
+  \includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}\refstepcounter{figure}\label{#3}\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#2}}]{print/#1.pdf}%
+}
+\newenvironment{compacttable}[1]{\begingroup\fontsize{11}{13}\selectfont\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{3pt}\begin{longtable}{#1}}{\end{longtable}\endgroup}
+\newcommand{\reserveheading}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<50mm\newpage\fi}
+% Титульный лист построен по шаблону 1labWEB/report.tex.
+\begin{document}
+\begin{titlepage}
+\newgeometry{left=30mm,right=10mm,top=20mm,bottom=20mm}
+\renewcommand{\baselinestretch}{1.33}\normalsize
+\begin{center}
+{\fontsize{12}{14}\selectfont
+    МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    РОССИЙСКОЙ ФЕДЕРАЦИИ\\
+    ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ\\
+    ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+    «ВЯТСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»\\
+    Институт математики и информационных систем\\
+    Факультет автоматики и вычислительной техники\\
+    Кафедра электронных вычислительных машин
+}
+\end{center}
+\vspace{12mm}
+{\fontsize{10}{12}\selectfont
+    \hspace{90mm} Дата сдачи на проверку:
+
+    \hspace{90mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+
+    \hspace{90mm} Проверено:
+
+    \hspace{90mm} «\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+}
+\vspace{10mm}
+\begin{center}
+    Отчёт по лабораторной работе № 3\\
+    по дисциплине\\
+    «Разработка веб-приложений»\\
+    «Проектирование системы»
+\end{center}
+\vspace{22mm}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+Выполнил студент гр. ИВТб-3303-05-00 &
+\rule[-0.5mm]{35mm}{0.15mm}\,/Михалицын Е.В./ \\
+&
+\makebox[35mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Михалицын Е.В./}
+\\[5mm]
+Проверил преподаватель &
+\rule[-0.5mm]{35mm}{0.15mm}\,/Самоделкин П.А./ \\
+&
+\makebox[35mm][c]{\fontsize{10}{12}\selectfont(подпись)}\phantom{\,/Самоделкин П.А./}
+\\[5mm]
+Работа защищена &
+«\rule[-0.5mm]{6mm}{0.15mm}» \rule[-0.5mm]{30mm}{0.1mm}\,2026 г.
+\end{tabular*}
+\vfill
+\begin{center}
+    Киров 2026
+\end{center}
+\end{titlepage}
+\restoregeometry
+\setcounter{page}{2}
+\input{report-body.tex}
+\end{document}
