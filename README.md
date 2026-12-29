@@ -2,6 +2,15 @@
 
 **Платформа управления партнёрскими программами с интеграцией amoCRM.**
 
+**[Открыть демонстрацию →](https://egor-mikhalitsyn.github.io/PPA/)**
+
+На GitHub Pages опубликован интерактивный демо-кабинет с вымышленными данными:
+обзор, поиск и фильтрация сделок, начисления и база знаний. Он не подключается
+к amoCRM, не выполняет авторизацию и не собирает персональные данные через формы.
+Сервер .NET и PostgreSQL запускаются отдельно по инструкции ниже.
+В демоверсию и основное приложение включено окно о безопасности персональных данных.
+Публикация демоверсии обновляется автоматически при изменениях frontend в `main`.
+
 ![.NET](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
